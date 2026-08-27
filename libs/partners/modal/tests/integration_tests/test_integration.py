@@ -16,6 +16,8 @@ from langchain_modal import ModalSandbox
 
 
 class TestModalSandboxStandard(SandboxIntegrationTests):
+    has_directory_glob = False
+
     @pytest.fixture(scope="class")
     def sandbox(self) -> Iterator[SandboxBackendProtocol]:
         token_id = os.environ.get("MODAL_TOKEN_ID")

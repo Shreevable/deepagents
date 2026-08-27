@@ -21,6 +21,8 @@ DEFAULT_FS_CAPACITY = 16 * 1024**3  # 16 GiB -- mirrors CLI _LangSmithProvider d
 
 
 class TestLangSmithSandboxStandard(SandboxIntegrationTests):
+    has_directory_glob = False
+
     @pytest.fixture(scope="class")
     def sandbox(self) -> Iterator[SandboxBackendProtocol]:
         api_key = os.environ.get("LANGSMITH_API_KEY")

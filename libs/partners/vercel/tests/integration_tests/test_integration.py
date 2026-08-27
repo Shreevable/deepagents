@@ -17,6 +17,8 @@ if TYPE_CHECKING:
 
 
 class TestVercelSandboxStandard(SandboxIntegrationTests):
+    has_directory_glob = False
+
     @pytest.fixture(scope="class")
     def sandbox(self) -> Iterator[SandboxBackendProtocol]:
         sandbox = vercel_sandbox.Sandbox.create(
