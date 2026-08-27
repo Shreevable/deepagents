@@ -20,6 +20,8 @@ from runloop_api_client import Runloop
 
 
 class TestRunloopSandboxStandard(SandboxIntegrationTests):
+    has_directory_glob = False
+
     @pytest.fixture(scope="class")
     def sandbox(self) -> Iterator[SandboxBackendProtocol]:
         api_key = os.environ.get("RUNLOOP_API_KEY")

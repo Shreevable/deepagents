@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 
 
 class TestDaytonaSandboxStandard(SandboxIntegrationTests):
+    has_directory_glob = False
+
     @pytest.fixture(scope="class")
     def sandbox(self) -> Iterator[SandboxBackendProtocol]:
         sdk = daytona.Daytona()
